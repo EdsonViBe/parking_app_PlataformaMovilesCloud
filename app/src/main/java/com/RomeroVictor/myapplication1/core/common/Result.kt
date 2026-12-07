@@ -15,7 +15,9 @@ sealed class AppError(open val message: String) {
     /** HTTP 404 */
     data class NotFound(override val message: String = "No se encontró el recurso") : AppError(message)
     /** HTTP 409: p.ej. cruce de horarios con otra reserva. */
-    data class Conflict(override val message: String) : AppError(message)
+    data class Conflict(
+    override val message: String = "El horario seleccionado no está disponible. Elige otro horario."
+) : AppError(message)
     /** HTTP 400/422 */
     data class Validation(override val message: String) : AppError(message)
     /** Sin conexión / timeout */
