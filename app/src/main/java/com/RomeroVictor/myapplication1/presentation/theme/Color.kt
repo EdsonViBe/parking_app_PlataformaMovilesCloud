@@ -1,0 +1,53 @@
+package com.RomeroVictor.myapplication1.presentation.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Paleta exportada desde Stitch (tailwind.config de cada pantalla)
+val Primary = Color(0xFF003FCA)
+val OnPrimary = Color(0xFFFFFFFF)
+val PrimaryContainer = Color(0xFF1E56F5)
+val OnPrimaryContainer = Color(0xFFE2E5FF)
+val InversePrimary = Color(0xFFB7C4FF)
+val PrimaryFixed = Color(0xFFDDE1FF)
+
+val Secondary = Color(0xFF545D7C)
+val OnSecondary = Color(0xFFFFFFFF)
+val SecondaryContainer = Color(0xFFD0D9FD)
+val OnSecondaryContainer = Color(0xFF555E7D)
+
+val Tertiary = Color(0xFF474E69)
+val OnTertiary = Color(0xFFFFFFFF)
+val TertiaryContainer = Color(0xFF5F6682)
+val OnTertiaryContainer = Color(0xFFE1E5FF)
+
+val ErrorColor = Color(0xFFBA1A1A)
+val OnError = Color(0xFFFFFFFF)
+val ErrorContainer = Color(0xFFFFDAD6)
+val OnErrorContainer = Color(0xFF93000A)
+
+val Background = Color(0xFFF8F9FF)
+val OnBackground = Color(0xFF0B1C30)
+val SurfaceColor = Color(0xFFF8F9FF)
+val OnSurface = Color(0xFF0B1C30)
+val SurfaceVariant = Color(0xFFD3E4FE)
+val OnSurfaceVariant = Color(0xFF434656)
+val Outline = Color(0xFF747687)
+val OutlineVariant = Color(0xFFC3C5D8)
+val InverseSurface = Color(0xFF213145)
+val InverseOnSurface = Color(0xFFEAF1FF)
+val SurfaceTint = Color(0xFF064CEC)
+val SurfaceDim = Color(0xFFCBDBF5)
+val SurfaceBright = Color(0xFFF8F9FF)
+val SurfaceContainerLowest = Color(0xFFFFFFFF)
+val SurfaceContainerLow = Color(0xFFEFF4FF)
+val SurfaceContainer = Color(0xFFE5EEFF)
+val SurfaceContainerHigh = Color(0xFFDCE9FF)
+val SurfaceContainerHighest = Color(0xFFD3E4FE)
+
+// Colores semánticos de estado (chips de reservas / cocheras)
+val Success = Color(0xFF146C43)
+val SuccessContainer = Color(0xFFD5F5E3)
+val Warning = Color(0xFF8A5300)
+val WarningContainer = Color(0xFFFFE7C2)
+val Neutral = Color(0xFF545D7C)
+val NeutralContainer = Color(0xFFE5EEFF)
