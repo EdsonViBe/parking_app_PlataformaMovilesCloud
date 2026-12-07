@@ -25,4 +25,8 @@ class AppPreferences {
     val darkTheme: StateFlow<Boolean> = _darkTheme.asStateFlow()
 
     fun setDarkTheme(enabled: Boolean) { _darkTheme.value = enabled }
+    
+    fun toggleDarkTheme() {
+    _darkTheme.update { !it }
+}
 }
