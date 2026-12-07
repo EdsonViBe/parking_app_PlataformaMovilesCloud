@@ -45,7 +45,7 @@ class FakeReservationRepository(private val backend: FakeBackend) : ReservationR
         val vehicle = user.vehicle ?: SampleData.carlosVehicle
         val reservation = Reservation(
             id = id,
-            code = "#RES-2024-$id",
+            code = "#RES-${LocalDateTime.now().year}-$id",
             parkingId = parking.id,
             parkingName = parking.name,
             parkingAddress = parking.address,
