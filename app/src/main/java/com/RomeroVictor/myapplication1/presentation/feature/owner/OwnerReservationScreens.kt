@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -479,7 +480,9 @@ fun ReceivedReservationDetailScreen(onBack: () -> Unit, onManage: (String) -> Un
                                 Text(r.vehicle.displayName, style = MaterialTheme.typography.titleSmall)
                                 Text("Color: ${r.vehicle.color}", style = MaterialTheme.typography.bodySmall)
                             }
-                            PlateBadge(r.vehicle.plate)
+                            Box(modifier = Modifier.width(100.dp)) {
+                                PlateBadge(r.vehicle.plate)
+                            }
                         }
                     }
                     AppCard {
@@ -603,7 +606,9 @@ fun ManageRequestScreen(onBack: () -> Unit, onDone: () -> Unit) {
                                 Text(r.driverName, style = MaterialTheme.typography.titleSmall)
                                 Text("${r.vehicle.displayName} • ${r.vehicle.color} • ★ ${r.driverRating}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
-                            PlateBadge(r.vehicle.plate)
+                            Box(modifier = Modifier.width(100.dp)) {
+                                PlateBadge(r.vehicle.plate)
+                            }
                         }
                         IconInfoRow(Icons.Filled.CalendarToday, "Fecha y horario", "${Fmt.relativeDate(r.date)} • ${Fmt.timeRange(r)} (${Fmt.shortDuration(r.durationMinutes)})")
                         AppDivider()

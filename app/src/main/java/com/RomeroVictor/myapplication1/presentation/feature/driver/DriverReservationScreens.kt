@@ -350,7 +350,9 @@ fun ReservationDetailScreen(
                         KeyValueRow("Vehículo", r.vehicle.displayName)
                         Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text("Número de placa", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
-                            PlateBadge(r.vehicle.plate)
+                            Box(modifier = Modifier.width(100.dp)) {
+                                PlateBadge(r.vehicle.plate)
+                            }
                         }
                     }
                     AppCard {
