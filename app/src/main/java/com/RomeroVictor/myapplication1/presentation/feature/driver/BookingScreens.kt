@@ -567,7 +567,13 @@ fun ReservationSuccessScreen(onGoReservations: () -> Unit, onGoHome: () -> Unit)
                                     Text(res.vehicle.displayName, style = MaterialTheme.typography.titleSmall)
                                     Text("Vehículo asignado", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
-                                PlateBadge(res.vehicle.plate)
+                                Spacer(Modifier.width(12.dp))
+                                Box(
+                                    modifier = Modifier.width(120.dp),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    PlateBadge(res.vehicle.plate)
+                                }
                             }
                             AppDivider()
                             Row {
@@ -617,3 +623,4 @@ private fun NextStep(number: Int, text: String) {
         Text(text, style = MaterialTheme.typography.bodySmall)
     }
 }
+
