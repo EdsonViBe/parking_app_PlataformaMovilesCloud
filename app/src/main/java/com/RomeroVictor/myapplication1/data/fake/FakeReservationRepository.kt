@@ -39,7 +39,7 @@ class FakeReservationRepository(private val backend: FakeBackend) : ReservationR
         val parking = backend.parking(request.parkingId)
             ?: return AppResult.Failure(AppError.NotFound("La cochera ya no está disponible"))
         if (!request.endTime.isAfter(request.startTime)) {
-            return AppResult.Failure(AppError.Validation("La hora de salida debe ser posterior al ingreso"))
+            return AppResult.Failure(AppError.Validation("La hora de salida debe ser posterior a la hora de ingreso. Verifica los horarios seleccionados."))
         }
         val id = Random.nextInt(9200, 9999).toString()
         val vehicle = user.vehicle ?: SampleData.carlosVehicle
