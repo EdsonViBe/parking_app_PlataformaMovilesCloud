@@ -18,7 +18,11 @@ import com.RomeroVictor.myapplication1.presentation.theme.Proyecto_finalTheme
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
-
+/**
+ * Actividad principal de Parking App.
+ * Inicializa la interfaz y observa las preferencias
+ * del tema y el rol del usuario.
+ */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
