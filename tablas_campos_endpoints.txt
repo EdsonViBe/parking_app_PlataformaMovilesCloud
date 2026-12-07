@@ -1,0 +1,98 @@
+PARKING APP | TABLAS, CAMPOS Y ENDPOINTS
+
+1. TABLAS Y CAMPOS DE AMAZON DYNAMODB
+Campos y tipos según el documento de diseño.
+S: texto | N: número | BOOL: booleano | M: objeto | L: lista
+
+ParkingUsers
+Clave primaria: userId
+  userId [S] — Id del usuario, por ejemplo usr-9024 (PK)
+  email [S] — Correo en minúsculas; clave de email-index
+  fullName [S] — Nombre completo
+  phone [S] — Celular de 9 dígitos
+  role [S] — DRIVER u OWNER
+  vehicle [M] — brand, model, plate, color, type (SEDAN, SUV, MOTO, PICKUP); opcional
+  passwordSalt [S] — Salt aleatorio en hexadecimal
+  passwordHash [S] — PBKDF2-SHA256, 100 000 iteraciones
+  isVerified [BOOL] — Cuenta verificada
+  createdAt / updatedAt [S] — Fechas de alta y de última edición
+
+Parkings
+Clave primaria: parkingId
+  parkingId [S] — Id de la cochera, por ejemplo p-begonias (PK)
+  ownerId [S] — Usuario propietario (relación con ParkingUsers)
+  ownerName [S] — Nombre abreviado del dueño, copiado ("Manuel R.")
+  name, description, address [S] — Datos públicos de la cochera
+  district [S] — SAN_ISIDRO, MIRAFLORES, SURCO, etc.
+  pricePerHour / pricePerDay [N] — Tarifas en soles
+  openTime / closeTime [S] — Horario HH:mm
+  is24Hours [BOOL] — Atención 24 horas
+  totalSpots / occupiedSpots [N] — Espacios totales y ocupados ahora
+  vehicleTypes / amenities [L] — Vehículos admitidos y comodidades
+  maxHeightMeters [N] — Gálibo máximo; opcional
+  rating / reviewsCount [N] — Calificación y número de reseñas
+  imageUrls / references [L] — Fotos y puntos de referencia
+  status [S] — ACTIVE o PAUSED
+  accessInstructions, level [S] — Indicaciones de ingreso y piso
+  completedReservations / incidents [N] — Contadores del propietario
+  createdAt / updatedAt [S] — Fechas de alta y de última edición
+
+Reservations
+Clave primaria: reservationId
+  reservationId [S] — Id de la reserva, por ejemplo 39A072 (PK)
+  code [S] — Código visible, por ejemplo #RES-2026-39A072
+  parkingId [S] — Cochera reservada (relación con Parkings)
+  ownerId [S] — Dueño de la cochera (relación con ParkingUsers)
+  driverId [S] — Conductor que reserva (relación con ParkingUsers)
+  parkingName, parkingAddress, district, parkingImageUrl [S] — Datos de la cochera copiados al reservar
+  driverName, driverPhone [S] — Datos del conductor copiados al reservar
+  driverTrips [N] — Reservas finalizadas del conductor al momento de reservar
+  vehicle [M] — Vehículo usado, copiado del perfil
+  date / startTime / endTime [S] — Fecha y horario de la estancia
+  slot [S] — fecha#hora de inicio; clave del índice de horarios
+  pricePerHour [N] — Tarifa vigente al reservar
+  status [S] — PENDING, CONFIRMED, IN_PROGRESS, FINISHED, CANCELLED o REJECTED
+  spotLabel, cancelReason [S] — Plaza asignada y motivo de cancelación; opcionales
+  createdAt / updatedAt [S] — Fechas de alta y de último cambio
+
+ParkingFavorites
+Clave primaria: userId (partición) + parkingId (ordenación)
+  userId [S] — Usuario que guarda la cochera (PK)
+  parkingId [S] — Cochera guardada (SK)
+  addedAt [S] — Fecha en que se marcó como favorita
+
+2. ENDPOINTS DEL SERVICIO
+Rutas relativas a la URL base del API.
+
+parking-auth-login
+  POST /auth/login
+
+parking-auth-register
+  POST /auth/register
+
+parking-parkings
+  GET /parkings/featured
+  GET /parkings
+  GET /parkings/{id}
+  GET /owners/me/parkings
+  POST /parkings
+  PUT /parkings/{id}
+  PATCH /parkings/{id}
+  DELETE /parkings/{id}
+
+parking-reservations
+  GET /reservations
+  GET /reservations/{id}
+  POST /reservations
+  POST /reservations/{id}/cancel
+  PATCH /reservations/{id}
+
+parking-users
+  POST /auth/logout
+  GET /users/me
+  PUT /users/me
+  PATCH /users/me
+  PUT /users/me/vehicle
+  GET /users/me/favorites
+  POST /users/me/favorites/{id}
+  DELETE /users/me/favorites/{id}
